@@ -113,6 +113,9 @@
     const n = fields.filter(f => f.type === 'checkbox' && f.checked).length;
     $('#chMsg').textContent = n === 7 ? '🎉 ¡Completaste los 7 días!' : 'Llevas ' + n + ' de 7 días.';
   }
+  // lo que es "de hoy" empieza en blanco cada día
+  const hoy = dk(new Date());
+  if (grow.day !== hoy) { fields.forEach(f => { if ('day' in f.dataset) delete grow[f.id]; }); grow.day = hoy; store.set(GK, grow); }
   fields.forEach(f => {
     const box = f.type === 'checkbox';
     if (grow[f.id] !== undefined) { if (box) f.checked = grow[f.id]; else f.value = grow[f.id]; }
@@ -131,6 +134,57 @@
     tick = setInterval(() => { left = Math.max(0, Math.round((end - Date.now()) / 1000)); showT(); if (!left) { stopT('▶ Empezar'); window.JB.toast('¡Lo lograste! Descansa 5 minutos ✨'); } }, 500);
   });
   $('#tmReset').addEventListener('click', () => { left = 1500; stopT('▶ Empezar'); showT(); });
+
+  /* ---------- Frases ---------- */
+  const PH = ['Soy capaz de aprender cosas nuevas.', 'Avanzo a mi ritmo y eso está bien.', 'Merezco dedicar tiempo a mi crecimiento.', 'Hoy doy un paso, aunque sea pequeño.', 'Confío en lo que puedo construir.', 'Mis errores me enseñan.', 'Soy constante con lo que me importa.', 'Cuido mi mente, mi cuerpo y mi tiempo.', 'Agradezco lo que tengo mientras trabajo por lo que quiero.', 'Puedo volver a empezar las veces que necesite.'];
+  let ph = Math.floor(today.getTime() / 864e5) % PH.length;
+  const showPh = () => { $('#phrase').textContent = '“' + PH[ph] + '”'; };
+  $('#phraseNext').addEventListener('click', () => { ph = (ph + 1) % PH.length; showPh(); });
+  showPh();
+
+  /* ---------- Retos del día ---------- */
+  const TK = 'jb-retos', hist = store.get(TK, null) || {}, retos = $$('#mentalidad .reto');
+  function showRetos() {
+    const done = hist[dk(new Date())] || [];
+    retos.forEach(r => { r.checked = done.includes(r.id); r.parentElement.className = r.checked ? 'on' : ''; });
+    const days = Object.values(hist).filter(l => l.length).length;
+    $('#retoMsg').textContent = 'Hoy: ' + done.length + ' de ' + retos.length + ' retos · Días con avance: ' + days;
+  }
+  retos.forEach(r => r.addEventListener('change', () => { hist[dk(new Date())] = retos.filter(x => x.checked).map(x => x.id); store.set(TK, hist); showRetos(); }));
+  window.addEventListener('jb:view', showRetos);
+  showRetos();
+  $('#retoSave').addEventListener('click', () => $('#dlProgress').click());
+
+  /* ---------- Descargar avance como imagen ---------- */
+  $('#dlProgress').addEventListener('click', () => {
+    const val = i => $('#' + i).value.trim(), rows = [];
+    const sec = (title, lines) => { const l = lines.filter(x => x[1]); if (!l.length) return; rows.push([title, true]); l.forEach(x => rows.push([(x[0] ? x[0] + ': ' : '') + x[1], false])); };
+    sec('Pensar en mí', [['Quiero lograr', val('rf1')], ['Me frena', val('rf2')], ['Hago bien', val('rf3')], ['Mi paso de hoy', val('rf4')]]);
+    sec('Mi manifestación', [['', val('mfGoal')], ['Hoy haré', val('mfAct')], ['Agradezco', val('mfThanks')]]);
+    sec('Mis frases', [['1', val('mf1')], ['2', val('mf2')], ['3', val('mf3')]]);
+    sec('Mis pendientes', [['Importante', val('pr1')], ['Si hay tiempo', val('pr2')], ['Para mí', val('pr3')]]);
+    sec('Mis retos de hoy', retos.filter(r => r.checked).map(r => ['', r.parentElement.textContent]));
+    sec('Mi progreso', [['Días con retos cumplidos', String(Object.values(hist).filter(l => l.length).length)], ['Reto de 7 días', fields.filter(f => f.type === 'checkbox' && f.checked).length + ' de 7'], ['Hábitos esta semana', $('#habPct').textContent], ['Rutina de hoy', $('#rutPct').textContent], ['Hábito apilado', val('stA') && val('stB') ? 'después de ' + val('stA') + ', ' + val('stB') : '']]);
+    sec('Mi rueda de la vida', fields.filter(f => f.dataset.area).map(f => [f.dataset.area, f.value + ' / 10']));
+
+    const c = document.createElement('canvas'), x = c.getContext('2d'), W = 1080, M = 70, out = [];
+    const font = t => (t ? 'bold 40px' : '32px') + ' system-ui, sans-serif';
+    rows.forEach(([text, title]) => {
+      x.font = font(title); let line = '';
+      const push = () => { out.push([line, title]); line = ''; };
+      text.split(/\s+/).forEach(word => {
+        for (const ch of (line ? ' ' : '') + word) { if (x.measureText(line + ch).width > W - 2 * M) { const cut = line.lastIndexOf(' '); if (cut > 0) { const rest = line.slice(cut + 1); line = line.slice(0, cut); push(); line = rest; } else push(); } line += ch; }
+      });
+      push();
+    });
+    c.width = W; c.height = 250 + out.reduce((s, r) => s + (r[1] ? 84 : 46), 0) + 60;
+    x.fillStyle = '#12082b'; x.fillRect(0, 0, W, c.height);
+    x.fillStyle = '#fff'; x.font = 'bold 56px system-ui, sans-serif'; x.fillText('Mi avance ✨', M, 110);
+    x.fillStyle = '#c4b5fd'; x.font = '30px system-ui, sans-serif'; x.fillText(new Date().toLocaleDateString('es', { day: 'numeric', month: 'long', year: 'numeric' }) + ' · Jackelyn Bonilla', M, 165);
+    let y = 220;
+    out.forEach(([t, title]) => { y += title ? 84 : 46; x.font = font(title); x.fillStyle = title ? '#c4b5fd' : '#fff'; x.fillText(t, M, y); });
+    c.toBlob(b => { const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = 'mi-avance.png'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); window.JB.toast('Avance descargado ✨'); });
+  });
 
   // Animar el anillo al abrir la ventana
   window.addEventListener('jb:view', e => { if (e.detail.id === 'mentalidad') { drawEff(); renderHabits(); renderRut(); } });

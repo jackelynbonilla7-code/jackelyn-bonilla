@@ -681,6 +681,8 @@
     <div class="seg mind-tabs rv" role="tablist" aria-label="Herramientas de mentalidad" id="mindTabs">
       <button type="button" role="tab" aria-selected="true" aria-controls="mdP6" data-p="mdP6">🪞 Pensar en ti</button>
       <button type="button" role="tab" aria-selected="false" aria-controls="mdP7" data-p="mdP7">📝 Ejercicios</button>
+      <button type="button" role="tab" aria-selected="false" aria-controls="mdP10" data-p="mdP10">🏆 Retos del día</button>
+      <button type="button" role="tab" aria-selected="false" aria-controls="mdP9" data-p="mdP9">✨ Manifestar</button>
       <button type="button" role="tab" aria-selected="false" aria-controls="mdP8" data-p="mdP8">🧰 Herramientas útiles</button>
       <button type="button" role="tab" aria-selected="false" aria-controls="mdP2" data-p="mdP2">✅ Mis hábitos</button>
       <button type="button" role="tab" aria-selected="false" aria-controls="mdP4" data-p="mdP4">🗓️ Mi rutina</button>
@@ -768,6 +770,36 @@
       <ul class="dots"><li><b>Empieza solo 2 minutos.</b> Lo difícil suele ser comenzar.</li><li><b>Hazlo más pequeño.</b> Una página también cuenta.</li><li><b>Quita distracciones.</b> Deja a la vista solo lo que vas a usar.</li><li><b>Descansa si lo necesitas.</b> Retoma mañana sin castigarte.</li></ul>
     </div>
 
+    <!-- 9 · Manifestar -->
+    <div class="md-panel glass neon" id="mdP9" role="tabpanel" hidden>
+      <h3>1 · Mi frase de hoy</h3>
+      <p>Léela en voz alta tres veces, con calma. Cada día aparece una frase.</p>
+      <div class="callout phrase" id="phrase" aria-live="polite"></div>
+      <button class="btn" type="button" id="phraseNext">🔄 Ver otra frase</button>
+      <h3>2 · Escríbela tres veces</h3>
+      <p>Puedes usar la frase de hoy o crear la tuya.</p>
+      <div class="field"><label for="mf1">Primera vez</label><input type="text" id="mf1" data-save data-day maxlength="120"></div>
+      <div class="field"><label for="mf2">Segunda vez</label><input type="text" id="mf2" data-save data-day maxlength="120"></div>
+      <div class="field"><label for="mf3">Tercera vez</label><input type="text" id="mf3" data-save data-day maxlength="120"></div>
+      <h3>3 · Manifiesta tu meta</h3>
+      <p>Escribe en presente, como si ya lo estuvieras viviendo.</p>
+      <div class="field"><label for="mfGoal">Mi manifestación</label><textarea id="mfGoal" data-save rows="4" maxlength="400" placeholder="Ejemplo: Soy una persona constante, disfruto aprender y avanzo hacia mis metas."></textarea></div>
+      <div class="field"><label for="mfAct">Hoy haré esto para acercarme</label><input type="text" id="mfAct" data-save data-day maxlength="120" placeholder="Ej. estudiar 20 minutos"></div>
+      <h3>4 · Hoy agradezco</h3>
+      <div class="field"><label for="mfThanks">Tres cosas buenas de mi día</label><textarea id="mfThanks" data-save data-day rows="3" maxlength="300"></textarea></div>
+      <div class="callout">Manifestar ayuda a tener clara tu meta; <b>lo que te acerca a ella son tus acciones</b>.</div>
+    </div>
+
+    <!-- 10 · Retos -->
+    <div class="md-panel glass neon" id="mdP10" role="tabpanel" hidden>
+      <h3>🏆 Mis retos de hoy</h3>
+      <p>Marca lo que vayas cumpliendo. No tienes que hacerlo todo: cada reto cuenta. Mañana la lista empieza de nuevo.</p>
+      <div class="checklist"><label><input type="checkbox" class="reto" id="rt0"><span>💧 Tomar agua varias veces en el día</span></label><label><input type="checkbox" class="reto" id="rt1"><span>📖 Leer 10 páginas de un libro</span></label><label><input type="checkbox" class="reto" id="rt2"><span>🚶 Moverme o caminar 20 minutos</span></label><label><input type="checkbox" class="reto" id="rt3"><span>📵 30 minutos sin celular</span></label><label><input type="checkbox" class="reto" id="rt4"><span>🛏️ Tender mi cama y ordenar mi espacio</span></label><label><input type="checkbox" class="reto" id="rt5"><span>🙏 Escribir algo que agradezco</span></label><label><input type="checkbox" class="reto" id="rt6"><span>🧠 Aprender algo nuevo 15 minutos</span></label><label><input type="checkbox" class="reto" id="rt7"><span>😴 Acostarme a una buena hora</span></label></div>
+      <div class="callout" id="retoMsg" aria-live="polite"></div>
+      <button class="btn btn-primary" type="button" id="retoSave">💾 Guardar mi proceso</button>
+      <p class="hint">Se guarda en este navegador y en este dispositivo. El botón además descarga una imagen con tu avance.</p>
+    </div>
+
     <!-- 4 · Rutina -->
     <div class="md-panel glass neon" id="mdP4" role="tabpanel" hidden>
       <div class="hab-head">
@@ -796,6 +828,11 @@
           <small class="hint">Guía independiente inspirada en el libro de Mark Douglas. No lo reemplaza. Contenido educativo; no es asesoría financiera.</small>
         </article>
       </div>
+    </div>
+    <div class="glass neon grow-end rv">
+      <h3>📥 Descarga tu avance</h3>
+      <p>Guarda en una imagen lo que escribiste y tu progreso. Léela cuando necesites recordar por qué empezaste.</p>
+      <button class="btn btn-primary" type="button" id="dlProgress">⬇ Descargar mi avance</button>
     </div>
     <div class="glass neon grow-end rv">
       <h3>🚀 Tu crecimiento puede ir más lejos: habilidades digitales</h3>

@@ -1288,3 +1288,4 @@ html.reduce .cn,html.reduce .cl-ma,html.reduce .cl-area,html.reduce .cl-float,ht
 .q-card .hint{margin:0 0 8px}
 .timer-box{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:18px}
 .timer-box b{font-size:2.4rem;min-width:130px}
+.phrase{font-size:1.3rem;font-weight:700;text-align:center}

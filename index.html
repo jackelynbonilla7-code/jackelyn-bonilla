@@ -681,22 +681,23 @@
     <div class="seg mind-tabs rv" role="tablist" aria-label="Herramientas de mentalidad" id="mindTabs">
       <button type="button" role="tab" aria-selected="true" aria-controls="mdP6" data-p="mdP6">🪞 Pensar en ti</button>
       <button type="button" role="tab" aria-selected="false" aria-controls="mdP7" data-p="mdP7">📝 Ejercicios</button>
+      <button type="button" role="tab" aria-selected="false" aria-controls="mdP8" data-p="mdP8">🧰 Herramientas útiles</button>
       <button type="button" role="tab" aria-selected="false" aria-controls="mdP2" data-p="mdP2">✅ Mis hábitos</button>
       <button type="button" role="tab" aria-selected="false" aria-controls="mdP4" data-p="mdP4">🗓️ Mi rutina</button>
       <button type="button" role="tab" aria-selected="false" aria-controls="mdP1" data-p="mdP1">📈 Efecto 1 %</button>
       <button type="button" role="tab" aria-selected="false" aria-controls="mdP5" data-p="mdP5">💡 Ideas clave</button>
-      <button type="button" role="tab" aria-selected="false" aria-controls="mdP3" data-p="mdP3">🎯 Zona de probabilidades</button>
     </div>
 
     <!-- 6 · Pensar en ti -->
     <div class="md-panel glass neon" id="mdP6" role="tabpanel">
       <h3>Un momento para ti</h3>
-      <p>No hay respuestas correctas. Escribe con sinceridad; lo que anotes se guarda solo en tu navegador.</p>
-      <div class="field"><label for="rf1">¿Cómo quieres sentirte dentro de un año?</label><textarea id="rf1" data-save rows="3" maxlength="400" placeholder="Ej. tranquila y orgullosa de mí"></textarea></div>
-      <div class="field"><label for="rf2">¿Qué te está quitando tiempo o energía?</label><textarea id="rf2" data-save rows="3" maxlength="400" placeholder="Ej. el celular antes de dormir"></textarea></div>
-      <div class="field"><label for="rf3">¿Qué cosa buena de ti quieres cuidar?</label><textarea id="rf3" data-save rows="3" maxlength="400" placeholder="Ej. mis ganas de aprender"></textarea></div>
-      <div class="field"><label for="rf4">¿Cuál es un paso pequeño que puedes dar hoy?</label><textarea id="rf4" data-save rows="3" maxlength="400" placeholder="Ej. leer 2 páginas"></textarea></div>
-      <div class="callout"><b>Recuerda:</b> pensar en ti no es egoísmo. Dormir, descansar, aprender y poner límites también es avanzar.</div>
+      <p>Este ejercicio te ayuda a saber <b>qué quieres</b>, <b>qué te frena</b> y <b>por dónde empezar</b>. Toma unos 5 minutos.</p>
+      <div class="callout"><b>Cómo hacerlo:</b> responde las 4 preguntas con tus propias palabras. Al final verás tu plan. Nadie más lo ve: se guarda solo en tu navegador.</div>
+      <div class="field q-card"><label for="rf1">1. ¿Qué te gustaría lograr en un año?</label><p class="hint">Piensa en algo que te haría sentir orgullo: estudios, salud, trabajo o familia.</p><textarea id="rf1" data-save rows="3" maxlength="400" placeholder="Ejemplo: terminar mi semestre y aprender algo nuevo"></textarea></div>
+      <div class="field q-card"><label for="rf2">2. ¿Qué te está frenando?</label><p class="hint">Algo que te quita tiempo o ánimo y que podrías cambiar.</p><textarea id="rf2" data-save rows="3" maxlength="400" placeholder="Ejemplo: paso mucho tiempo en el celular"></textarea></div>
+      <div class="field q-card"><label for="rf3">3. ¿Qué haces bien?</label><p class="hint">Esa fortaleza te ayudará a avanzar.</p><textarea id="rf3" data-save rows="3" maxlength="400" placeholder="Ejemplo: soy responsable y me gusta aprender"></textarea></div>
+      <div class="field q-card"><label for="rf4">4. ¿Qué pequeño paso puedes dar hoy?</label><p class="hint">Que sea tan fácil que puedas hacerlo en 10 minutos o menos.</p><textarea id="rf4" data-save rows="3" maxlength="400" placeholder="Ejemplo: dejar el celular y leer 2 páginas"></textarea></div>
+      <div class="callout" aria-live="polite"><b>✨ Mi plan</b><p id="rfPlan" style="white-space:pre-line;margin:8px 0 0"></p></div>
     </div>
 
     <!-- 7 · Ejercicios -->
@@ -753,26 +754,18 @@
       <p class="hint">💡 Los hábitos de ejemplo se pueden borrar o cambiar. Se guardan solo en tu navegador. Regla útil: <b>nunca falles dos veces seguidas</b>.</p>
     </div>
 
-    <!-- 3 · Zona de probabilidades -->
-    <div class="md-panel glass neon" id="mdP3" role="tabpanel" hidden>
-      <h3>Zona de probabilidades <span class="badge sim" style="vertical-align:middle">Simulación</span></h3>
-      <p>Con la <b>misma ventaja</b> y las <b>mismas reglas</b>, ocho versiones de “tú” operan la misma serie de operaciones. ¿Terminan igual? Ajusta los valores y simula (resultados medidos en unidades de riesgo “R”, dinero ficticio).</p>
-      <div class="two" style="align-items:start">
-        <div>
-          <div class="field"><label for="zWin">Probabilidad de acierto <output id="zWinOut"></output></label><input type="range" id="zWin" min="25" max="75" step="1" value="45"></div>
-          <div class="field"><label for="zRr">Ganancia por operación ganadora (en R)</label><select id="zRr"><option value="0.5">0,5 R</option><option value="1">1 R</option><option value="1.5">1,5 R</option><option value="2" selected>2 R</option><option value="3">3 R</option></select></div>
-          <div class="field"><label>Número de operaciones</label><div class="seg" id="zN" role="group" aria-label="Número de operaciones"><button type="button" aria-pressed="false" data-v="20">20</button><button type="button" aria-pressed="true" data-v="50">50</button><button type="button" aria-pressed="false" data-v="100">100</button></div></div>
-          <button class="btn btn-primary" type="button" id="zRun">▶ Simular 8 caminos</button>
-          <div class="stats"><div class="stat"><small>Expectativa por operación</small><b id="zExp">—</b></div><div class="stat"><small>Peor racha de pérdidas</small><b id="zStreak">—</b></div></div>
-        </div>
-        <div>
-          <div class="chartbox"><svg id="zChart" viewBox="0 0 520 300" role="img" aria-label="Ocho caminos simulados con la misma ventaja"></svg><div class="cap" id="zCap">Pulsa “Simular” para ver ocho caminos con las mismas reglas.</div></div>
-        </div>
-      </div>
-      <div class="callout" id="zMsg" aria-live="polite" style="margin-top:14px">La clave de la mentalidad de probabilidades: <b>una operación suelta no demuestra nada</b>. Importa seguir el plan en muchas operaciones.</div>
-      <h4 style="color:var(--p-300)">Las cinco ideas para operar con calma (toca para girar)</h4>
-      <div class="flipgrid" data-flips='[["1 · Todo puede pasar","No hay certezas: por eso existe el Stop Loss."],["2 · No necesitas adivinar","Basta una ventaja y gestionar el riesgo."],["3 · Ganar y perder es aleatorio","Con la misma ventaja, el orden de resultados varía."],["4 · Una ventaja es probabilidad","No es certeza: se aprovecha repitiendo el plan."],["5 · Cada momento es único","Un patrón parecido no garantiza el mismo desenlace."]]'></div>
-      <p class="hint">Contenido educativo basado en ideas generales sobre probabilidades. No es asesoría financiera; operar implica riesgo y no existen ganancias garantizadas.</p>
+    <!-- 8 · Herramientas útiles -->
+    <div class="md-panel glass neon" id="mdP8" role="tabpanel" hidden>
+      <h3>1 · Ordena tus pendientes</h3>
+      <p>Cuando todo parece urgente, elige solo tres cosas.</p>
+      <div class="field"><label for="pr1">Lo más importante de hoy</label><input type="text" id="pr1" data-save maxlength="80" placeholder="Ej. entregar mi tarea"></div>
+      <div class="field"><label for="pr2">Si me queda tiempo</label><input type="text" id="pr2" data-save maxlength="80" placeholder="Ej. ordenar mi cuarto"></div>
+      <div class="field"><label for="pr3">Algo para mí</label><input type="text" id="pr3" data-save maxlength="80" placeholder="Ej. caminar un rato"></div>
+      <h3>2 · Concéntrate 25 minutos</h3>
+      <p>Deja el celular lejos, elige una sola tarea y empieza. Al terminar, descansa 5 minutos.</p>
+      <div class="timer-box"><b id="tmOut" aria-live="off">25:00</b><button class="btn btn-primary" type="button" id="tmGo">▶ Empezar</button><button class="btn" type="button" id="tmReset">Reiniciar</button></div>
+      <h3>3 · ¿Sin ganas hoy?</h3>
+      <ul class="dots"><li><b>Empieza solo 2 minutos.</b> Lo difícil suele ser comenzar.</li><li><b>Hazlo más pequeño.</b> Una página también cuenta.</li><li><b>Quita distracciones.</b> Deja a la vista solo lo que vas a usar.</li><li><b>Descansa si lo necesitas.</b> Retoma mañana sin castigarte.</li></ul>
     </div>
 
     <!-- 4 · Rutina -->

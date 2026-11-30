@@ -1285,3 +1285,6 @@ html.reduce .cn,html.reduce .cl-ma,html.reduce .cl-area,html.reduce .cl-float,ht
 #mentalidad textarea{width:100%;resize:vertical;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:rgba(8,3,20,.6);color:#fff;font:inherit}
 .grow-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:0 18px}
 .grow-end{margin:26px 0;padding:24px;border-radius:24px}
+.q-card .hint{margin:0 0 8px}
+.timer-box{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:18px}
+.timer-box b{font-size:2.4rem;min-width:130px}

@@ -24,7 +24,7 @@ window.SITE_CONFIG = {
   whatsappMessage: "¡Hola Jackelyn! Vi tu página web y me gustaría saber más sobre tu comunidad.",
 
   /* ✏️ 3) REDES SOCIALES — pega la URL completa de tu perfil */
-  instagramUrl: "https://www.instagram.com/soyjackelyn.bonilla?mdxt=Z29jYzVzMnNvbTIz",
+  instagramUrl: "https://www.instagram.com/jacke.vision",
   tiktokUrl: "https://www.tiktok.com/@jackelyn.networke?_r=1&_t=ZS-9Atf61fcow1",
   facebookUrl: "https://www.facebook.com/share/19odMCa4XA/",
 

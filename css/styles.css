@@ -1289,3 +1289,14 @@ html.reduce .cn,html.reduce .cl-ma,html.reduce .cl-area,html.reduce .cl-float,ht
 .timer-box{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:18px}
 .timer-box b{font-size:2.4rem;min-width:130px}
 .phrase{font-size:1.3rem;font-weight:700;text-align:center}
+
+/* Accesos rápidos en teléfono */
+.quick-m{display:none}
+@media (max-width:900px){
+  .quick-m{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;position:absolute;left:0;right:0;top:100%;padding:6px 10px 8px;background:rgba(8,4,16,.95);border-bottom:1px solid var(--line)}
+  .quick-m a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:54px;padding:5px 2px;border-radius:14px;border:1px solid rgba(216,180,254,.35);background:rgba(20,10,48,.9);color:#fff;text-decoration:none;text-align:center;font:700 .68rem/1.15 var(--font-b)}
+  .quick-m span{font-size:1.05rem}
+  .nav-links{z-index:3}
+  .nav .progress{display:none}
+  main.views .view{padding-top:calc(var(--nav-h) + 96px)}
+}

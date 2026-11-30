@@ -22,7 +22,7 @@
   function select(i) {
     tabs.forEach((x, k) => { const on = k === i; x.setAttribute('aria-selected', on); x.tabIndex = on ? 0 : -1; $('#' + x.dataset.p).hidden = !on; });
     const p = $('#' + tabs[i].dataset.p); p.style.animation = 'none'; void p.offsetWidth; p.style.animation = '';
-    if (i === 0) drawEff(); if (i === 2 && !ran) runSim();
+    const id = tabs[i].dataset.p; if (id === 'mdP1') drawEff(); if (id === 'mdP3' && !ran) runSim();
   }
 
   /* ---------- 1) Efecto 1 % ---------- */
@@ -130,6 +130,24 @@
   $('#rutForm').addEventListener('submit', e => { e.preventDefault(); const v = $('#rutName').value.trim(); if (!v) return; rt.items.push({ t: v, d: false }); $('#rutName').value = ''; saveR(); renderRut(); });
   $('#rutReset').addEventListener('click', () => { rt.items.forEach(i => i.d = false); saveR(); renderRut(); window.JB.toast('Día reiniciado'); });
   renderRut();
+
+  /* ---------- Pensar en ti y ejercicios ---------- */
+  const GK = 'jb-grow', grow = store.get(GK, null) || {}, fields = $$('#mentalidad [data-save]');
+  function growMsg() {
+    const w = fields.filter(f => f.dataset.area), low = w.reduce((m, f) => (+f.value < +m.value ? f : m), w[0]);
+    w.forEach(f => { $('#' + f.id + 'Out').textContent = f.value; });
+    $('#whMsg').textContent = w.every(f => f.value === w[0].value) ? 'Mueve los controles para descubrir qué área necesita más atención.' : 'Empieza por aquí: ' + low.dataset.area + '. ¿Qué paso pequeño puedes dar esta semana?';
+    const a = $('#stA').value.trim(), b = $('#stB').value.trim();
+    $('#stMsg').textContent = a && b ? 'Mi plan: después de ' + a + ', voy a ' + b + '.' : 'Completa las dos casillas para ver tu plan.';
+    const n = fields.filter(f => f.type === 'checkbox' && f.checked).length;
+    $('#chMsg').textContent = n === 7 ? '🎉 ¡Completaste los 7 días!' : 'Llevas ' + n + ' de 7 días.';
+  }
+  fields.forEach(f => {
+    const box = f.type === 'checkbox';
+    if (grow[f.id] !== undefined) { if (box) f.checked = grow[f.id]; else f.value = grow[f.id]; }
+    f.addEventListener('input', () => { grow[f.id] = box ? f.checked : f.value; store.set(GK, grow); growMsg(); });
+  });
+  growMsg();
 
   // Animar el anillo al abrir la ventana
   window.addEventListener('jb:view', e => { if (e.detail.id === 'mentalidad') { drawEff(); renderHabits(); renderRut(); } });

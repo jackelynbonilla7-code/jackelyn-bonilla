@@ -1280,3 +1280,8 @@ html.reduce .cn,html.reduce .cl-ma,html.reduce .cl-area,html.reduce .cl-float,ht
 @keyframes iaxNt{0%,60%,100%{transform:none;box-shadow:none}10%{transform:translateX(6px);box-shadow:0 0 22px -4px #a855f7}}
 @media (max-width:820px){.iax-notify{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){.iax-nt{animation:none}}
+
+/* Mentalidad: crecimiento personal */
+#mentalidad textarea{width:100%;resize:vertical;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:rgba(8,3,20,.6);color:#fff;font:inherit}
+.grow-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:0 18px}
+.grow-end{margin:26px 0;padding:24px;border-radius:24px}

@@ -659,9 +659,9 @@
   <div class="wrap">
     <div class="split-head">
       <div class="sec-head rv">
-        <span class="eyebrow" data-node="Mentalidad">Hábitos atómicos × Trading en la zona</span>
-        <h2 class="sec-title" id="h-mind">Entrena tu mente: <em>hábitos</em> y <em>probabilidades</em></h2>
-        <p class="sec-lead">El análisis técnico se aprende. La constancia y la calma se entrenan. Aquí practicas las dos cosas con herramientas visuales basadas en las ideas de dos lecturas que me inspiran.</p>
+        <span class="eyebrow" data-node="Mentalidad">Hábitos × crecimiento personal</span>
+        <h2 class="sec-title" id="h-mind">Crece tú primero: <em>hábitos</em> que cambian tu <em>vida</em></h2>
+        <p class="sec-lead">Date un momento para pensar en ti. Aquí encuentras ejercicios, actividades e ideas para conocerte, crear buenos hábitos y avanzar a tu ritmo, acompañada de dos lecturas que me inspiran.</p>
         <div class="hero-actions" style="margin:22px 0 0">
           <a class="btn btn-primary" href="https://canva.link/nzagejae7ub2osf" target="_blank" rel="noopener noreferrer">📘 Abrir libro: Hábitos atómicos</a>
           <a class="btn" href="https://canva.link/sdz6ja1vb2zqesq" target="_blank" rel="noopener noreferrer">📘 Abrir libro: Trading en la zona</a>
@@ -672,22 +672,54 @@
         <figure class="frame" data-tilt="6">
           <div class="frame-img"><img src="assets/img/foto-3.webp" alt="Jackelyn leyendo Hábitos atómicos en una cafetería, con su laptop y una bebida de matcha" width="675" height="1200" loading="lazy" decoding="async"></div>
           <div class="float-card fc1 glass"><b>1 % mejor cada día</b><small>Constancia sobre perfección</small></div>
-          <div class="float-card fc2 glass"><b>Piensa en probabilidades</b><small>Acepta el riesgo antes de entrar</small></div>
+          <div class="float-card fc2 glass"><b>Tú primero</b><small>Date tiempo para crecer</small></div>
         </figure>
       </div>
     </div>
 
     <p class="discover rv"><b>✨ Descubre</b><span>Toca una opción para explorar</span></p>
     <div class="seg mind-tabs rv" role="tablist" aria-label="Herramientas de mentalidad" id="mindTabs">
-      <button type="button" role="tab" aria-selected="true" aria-controls="mdP1" data-p="mdP1">📈 Efecto 1 %</button>
+      <button type="button" role="tab" aria-selected="true" aria-controls="mdP6" data-p="mdP6">🪞 Pensar en ti</button>
+      <button type="button" role="tab" aria-selected="false" aria-controls="mdP7" data-p="mdP7">📝 Ejercicios</button>
       <button type="button" role="tab" aria-selected="false" aria-controls="mdP2" data-p="mdP2">✅ Mis hábitos</button>
-      <button type="button" role="tab" aria-selected="false" aria-controls="mdP3" data-p="mdP3">🎯 Zona de probabilidades</button>
       <button type="button" role="tab" aria-selected="false" aria-controls="mdP4" data-p="mdP4">🗓️ Mi rutina</button>
+      <button type="button" role="tab" aria-selected="false" aria-controls="mdP1" data-p="mdP1">📈 Efecto 1 %</button>
       <button type="button" role="tab" aria-selected="false" aria-controls="mdP5" data-p="mdP5">💡 Ideas clave</button>
+      <button type="button" role="tab" aria-selected="false" aria-controls="mdP3" data-p="mdP3">🎯 Zona de probabilidades</button>
+    </div>
+
+    <!-- 6 · Pensar en ti -->
+    <div class="md-panel glass neon" id="mdP6" role="tabpanel">
+      <h3>Un momento para ti</h3>
+      <p>No hay respuestas correctas. Escribe con sinceridad; lo que anotes se guarda solo en tu navegador.</p>
+      <div class="field"><label for="rf1">¿Cómo quieres sentirte dentro de un año?</label><textarea id="rf1" data-save rows="3" maxlength="400" placeholder="Ej. tranquila y orgullosa de mí"></textarea></div>
+      <div class="field"><label for="rf2">¿Qué te está quitando tiempo o energía?</label><textarea id="rf2" data-save rows="3" maxlength="400" placeholder="Ej. el celular antes de dormir"></textarea></div>
+      <div class="field"><label for="rf3">¿Qué cosa buena de ti quieres cuidar?</label><textarea id="rf3" data-save rows="3" maxlength="400" placeholder="Ej. mis ganas de aprender"></textarea></div>
+      <div class="field"><label for="rf4">¿Cuál es un paso pequeño que puedes dar hoy?</label><textarea id="rf4" data-save rows="3" maxlength="400" placeholder="Ej. leer 2 páginas"></textarea></div>
+      <div class="callout"><b>Recuerda:</b> pensar en ti no es egoísmo. Dormir, descansar, aprender y poner límites también es avanzar.</div>
+    </div>
+
+    <!-- 7 · Ejercicios -->
+    <div class="md-panel glass neon" id="mdP7" role="tabpanel" hidden>
+      <h3>1 · Mi rueda de la vida</h3>
+      <p>Califica del 1 al 10 cómo te sientes en cada área.</p>
+      <div class="grow-grid"><div class="field"><label for="wh0">💚 Salud <output id="wh0Out">5</output></label><input type="range" id="wh0" data-save data-out min="1" max="10" value="5" data-area="💚 Salud"></div><div class="field"><label for="wh1">📚 Aprendizaje <output id="wh1Out">5</output></label><input type="range" id="wh1" data-save data-out min="1" max="10" value="5" data-area="📚 Aprendizaje"></div><div class="field"><label for="wh2">👨‍👩‍👧 Familia y amistades <output id="wh2Out">5</output></label><input type="range" id="wh2" data-save data-out min="1" max="10" value="5" data-area="👨‍👩‍👧 Familia y amistades"></div><div class="field"><label for="wh3">🧘 Calma interior <output id="wh3Out">5</output></label><input type="range" id="wh3" data-save data-out min="1" max="10" value="5" data-area="🧘 Calma interior"></div><div class="field"><label for="wh4">⏳ Mi tiempo <output id="wh4Out">5</output></label><input type="range" id="wh4" data-save data-out min="1" max="10" value="5" data-area="⏳ Mi tiempo"></div><div class="field"><label for="wh5">💰 Mis finanzas <output id="wh5Out">5</output></label><input type="range" id="wh5" data-save data-out min="1" max="10" value="5" data-area="💰 Mis finanzas"></div></div>
+      <div class="callout" id="whMsg" aria-live="polite"></div>
+      <h3>2 · Apila un hábito</h3>
+      <p>Une un hábito nuevo con algo que ya haces todos los días.</p>
+      <div class="grow-grid">
+        <div class="field"><label for="stA">Después de…</label><input type="text" id="stA" data-save maxlength="60" placeholder="Ej. desayunar"></div>
+        <div class="field"><label for="stB">voy a…</label><input type="text" id="stB" data-save maxlength="60" placeholder="Ej. leer 2 páginas"></div>
+      </div>
+      <div class="callout" id="stMsg" aria-live="polite"></div>
+      <h3>3 · Reto de 7 días para ti</h3>
+      <p>Marca cada día cumplido. Si fallas uno, continúa al siguiente.</p>
+      <div class="checklist"><label><input type="checkbox" id="ch0" data-save><span><b>Día 1:</b> Escribe tres cosas que agradeces.</span></label><label><input type="checkbox" id="ch1" data-save><span><b>Día 2:</b> Pasa 30 minutos sin redes sociales.</span></label><label><input type="checkbox" id="ch2" data-save><span><b>Día 3:</b> Camina o muévete 10 minutos.</span></label><label><input type="checkbox" id="ch3" data-save><span><b>Día 4:</b> Lee 5 páginas de un libro.</span></label><label><input type="checkbox" id="ch4" data-save><span><b>Día 5:</b> Ordena el espacio donde estudias.</span></label><label><input type="checkbox" id="ch5" data-save><span><b>Día 6:</b> Aprende algo nuevo durante 20 minutos.</span></label><label><input type="checkbox" id="ch6" data-save><span><b>Día 7:</b> Revisa tu semana y felicítate por un avance.</span></label></div>
+      <div class="callout" id="chMsg" aria-live="polite"></div>
     </div>
 
     <!-- 1 · Efecto 1 % -->
-    <div class="md-panel glass neon" id="mdP1" role="tabpanel">
+    <div class="md-panel glass neon" id="mdP1" role="tabpanel" hidden>
       <div class="two">
         <div>
           <h3>El poder de lo pequeño</h3>
@@ -771,6 +803,12 @@
           <small class="hint">Guía independiente inspirada en el libro de Mark Douglas. No lo reemplaza. Contenido educativo; no es asesoría financiera.</small>
         </article>
       </div>
+    </div>
+    <div class="glass neon grow-end rv">
+      <h3>🚀 Tu crecimiento puede ir más lejos: habilidades digitales</h3>
+      <p>Los buenos hábitos son la base. Con ellos puedes aprender <b>habilidades digitales</b>, como marketing, creación de contenido o trading, y construir poco a poco el camino hacia más <b>libertad de tiempo y de dinero</b>.</p>
+      <div class="hero-actions"><a class="btn btn-primary" href="#habilidades">Conocer las habilidades digitales →</a></div>
+      <small class="hint">Requiere estudio y constancia. No hay ingresos garantizados y el trading implica riesgo de perder dinero.</small>
     </div>
     <div class="books-strip rv" data-books="habitos,zona"><div class="bs-head"><h3>📚 Lecturas de esta sección</h3><span>Léelas aquí mismo o descárgalas gratis</span></div><div class="bs-row"></div></div>
   </div>
